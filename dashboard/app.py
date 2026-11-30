@@ -41,6 +41,10 @@ def create_app(db: Optional[DatabaseManager] = None) -> Flask:
     def index():
         return render_template("index.html")
 
+    @app.route("/health")
+    def health():
+        return jsonify({"status": "ok", "service": "autonomous-ai-job-agent"}), 200
+
     @app.route("/api/overview")
     def api_overview():
         metrics = database.get_overview_metrics()

@@ -45,12 +45,15 @@ jobs:
       - name: Execute Daily Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_RECIPIENT_EMAIL: ${{ secrets.REPORT_RECIPIENT_EMAIL }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           MEM0_API_KEY: ${{ secrets.MEM0_API_KEY }}
           APOLLO_API_KEY: ${{ secrets.APOLLO_API_KEY }}
+          HR_CONTACTS_CSV_PATH: data/hr_contacts_india_tech.csv
+          RESUME_PATH: data/Pasham_Bugga_Sai_Ram_Reddy_Resume.pdf
           DRY_RUN: ${{ github.event.inputs.dry_run || 'true' }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
