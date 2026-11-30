@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3365 >>
+stream
+BT /F2 16 Tf 48 758 Td (PASHAM BUGGA SAI RAM REDDY) Tj ET
+BT /F2 11 Tf 48 740 Td (Software Engineer \(Fresher\)) Tj ET
+BT /F1 9 Tf 48 725 Td (Hyderabad, Telangana, India | +919701278324 | psairam1022@gmail.com) Tj ET
+BT /F1 8.5 Tf 48 712 Td (Github: https://github.com/sairam0512 | Linkedin: https://www.linkedin.com/in/pb-sairam-) Tj ET
+BT /F1 8.5 Tf 48 700 Td (reddy-6426b536a/ | Portfolio: https://sairam-portfoilo.vercel.app/) Tj ET
+BT /F2 11 Tf 48 682 Td (CAREER OBJECTIVE) Tj ET
+0.6 w 0.78 0.82 0.88 RG 48 675 m 564 675 l S 0 0 0 RG
+BT /F1 9.5 Tf 48 663 Td (Entry-level Software Engineer \(B.Tech CSE, 2026\) with hands-on experience in Python, Java,) Tj ET
+BT /F1 9.5 Tf 48 650 Td (C/C++, React, Node.js, Flask, SQL/PostgreSQL/MongoDB, and Deep Learning/AI. Passionate about) Tj ET
+BT /F1 9.5 Tf 48 637 Td (backend systems, clean REST APIs, and real-world AI problem solving.) Tj ET
+BT /F2 11 Tf 48 618 Td (TECHNICAL SKILLS) Tj ET
+0.6 w 0.78 0.82 0.88 RG 48 611 m 564 611 l S 0 0 0 RG
+BT /F1 9.5 Tf 48 599 Td (Python, Java, C, C++, C#, .NET, HTML, CSS, JavaScript, React, Node.js, Express, Flask, REST) Tj ET
+BT /F1 9.5 Tf 48 586 Td (API, SQL, PostgreSQL, MySQL, MongoDB, OpenCV, Deep Learning, Machine Learning, AI, NLP,) Tj ET
+BT /F1 9.5 Tf 48 573 Td (LangGraph, Git, GitHub, OOP, DSA, DBMS, Computer Networks) Tj ET
+BT /F2 11 Tf 48 554 Td (PROJECTS) Tj ET
+0.6 w 0.78 0.82 0.88 RG 48 547 m 564 547 l S 0 0 0 RG
+BT /F2 10 Tf 48 535 Td (Plagiarism Analysis & Document Comparison System | Full-Stack Application) Tj ET
+BT /F1 9 Tf 54 522 Td (Tech Stack: Node.js, Express, MongoDB, REST API, JavaScript) Tj ET
+BT /F1 9.2 Tf 54 510 Td (- Designed and developed a full-stack document comparison and similarity detection) Tj ET
+BT /F1 9.2 Tf 54 497.5 Td (  platform with scalable, fault-tolerant REST APIs in Node.js and Express for low-latency) Tj ET
+BT /F1 9.2 Tf 54 485.0 Td (  concurrent processing and MongoDB indexing for variable-length text data.) Tj ET
+BT /F2 10 Tf 48 468.5 Td (Face Recognition using Deep Learning Models | Full-Stack Application) Tj ET
+BT /F1 9 Tf 54 455.5 Td (Tech Stack: Python, Flask, OpenCV, Deep Learning, MySQL) Tj ET
+BT /F1 9.2 Tf 54 443.5 Td (- Built a full-stack college attendance system integrating a frontend with a Flask) Tj ET
+BT /F1 9.2 Tf 54 431.0 Td (  backend, using Python, OpenCV, and deep learning face recognition for real-time) Tj ET
+BT /F1 9.2 Tf 54 418.5 Td (  detection and MySQL for facial encodings, enrollment, automated attendance, and) Tj ET
+BT /F1 9.2 Tf 54 406.0 Td (  reporting.) Tj ET
+BT /F2 10 Tf 48 389.5 Td (Autonomous AI Job Application Agent | Multi-Agent AI Platform) Tj ET
+BT /F1 9 Tf 54 376.5 Td (Tech Stack: Python, LangGraph, Gemini API, Playwright, Flask, SQLite) Tj ET
+BT /F1 9.2 Tf 54 364.5 Td (- Built a 9-node LangGraph multi-agent automation platform that scrapes job portals,) Tj ET
+BT /F1 9.2 Tf 54 352.0 Td (  scores listings with Gemini, automates outreach, and provides a real-time Flask) Tj ET
+BT /F1 9.2 Tf 54 339.5 Td (  analytics dashboard.) Tj ET
+BT /F2 11 Tf 48 317.0 Td (EDUCATION) Tj ET
+0.6 w 0.78 0.82 0.88 RG 48 310.0 m 564 310.0 l S 0 0 0 RG
+BT /F1 9.5 Tf 48 298.0 Td (Bachelor of Technology \(CSE\) - TKR Engineering College \(2023 - 2026\) | CGPA: 7.4) Tj ET
+BT /F1 9.5 Tf 48 285.0 Td (Diploma \(CSE\) - TRR College of Institutions \(2020 - 2023\) | CGPA: 9.0) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003668 00000 n 
+0000003738 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3813
+%%EOF

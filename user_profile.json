@@ -1,0 +1,95 @@
+{
+  "name": "Pasham Bugga Sai Ram Reddy",
+  "title": "Software Engineer (Fresher)",
+  "email": "psairam1022@gmail.com",
+  "phone": "+919701278324",
+  "location": "Hyderabad, Telangana, India",
+  "experience_level": "Fresher / Entry-Level (0-1 years)",
+  "years_of_experience": 0,
+  "education": [
+    {
+      "degree": "Bachelor of Technology (CSE)",
+      "institution": "TKR Engineering College",
+      "years": "2023 - 2026",
+      "cgpa": "7.4"
+    },
+    {
+      "degree": "Diploma (CSE)",
+      "institution": "TRR College of Institutions",
+      "years": "2020 - 2023",
+      "cgpa": "9.0"
+    }
+  ],
+  "target_roles": [
+    "Software Engineer (Fresher)",
+    "Junior Python Developer",
+    "Junior Java Developer",
+    "Junior Backend Developer",
+    "Full-Stack Developer",
+    "AI/ML Engineer Intern",
+    "Junior Generative AI Developer"
+  ],
+  "skills": [
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "C#",
+    ".NET",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Express",
+    "Flask",
+    "REST API",
+    "SQL",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "OpenCV",
+    "Deep Learning",
+    "Machine Learning",
+    "AI",
+    "NLP",
+    "LangGraph",
+    "Git",
+    "GitHub",
+    "OOP",
+    "DSA",
+    "DBMS",
+    "Computer Networks"
+  ],
+  "projects": [
+    {
+      "name": "Plagiarism Analysis & Document Comparison System",
+      "type": "Full-Stack Application",
+      "tech_stack": ["Node.js", "Express", "MongoDB", "REST API", "JavaScript"],
+      "description": "Designed and developed a full-stack document comparison and similarity detection platform with scalable, fault-tolerant REST APIs in Node.js and Express for low-latency concurrent processing and MongoDB indexing for variable-length text data."
+    },
+    {
+      "name": "Face Recognition using Deep Learning Models",
+      "type": "Full-Stack Application",
+      "tech_stack": ["Python", "Flask", "OpenCV", "Deep Learning", "MySQL"],
+      "description": "Built a full-stack college attendance system integrating a frontend with a Flask backend, using Python, OpenCV, and deep learning face recognition for real-time detection and MySQL for facial encodings, enrollment, automated attendance, and reporting."
+    },
+    {
+      "name": "Autonomous AI Job Application Agent",
+      "type": "Multi-Agent AI Platform",
+      "tech_stack": ["Python", "LangGraph", "Gemini API", "Playwright", "Flask", "SQLite"],
+      "description": "Built a 9-node LangGraph multi-agent automation platform that scrapes job portals, scores listings with Gemini, automates outreach, and provides a real-time Flask analytics dashboard."
+    }
+  ],
+  "preferences": {
+    "work_modes": ["remote", "hybrid", "onsite"],
+    "preferred_locations": ["Hyderabad", "Telangana", "Bengaluru", "Pune", "India", "Remote"],
+    "avoid_senior_roles": true
+  },
+  "links": {
+    "github": "https://github.com/sairam0512",
+    "linkedin": "https://www.linkedin.com/in/pb-sairam-reddy-6426b536a/",
+    "portfolio": "https://sairam-portfoilo.vercel.app/"
+  },
+  "summary": "Entry-level Software Engineer (B.Tech CSE, 2026) with hands-on experience in Python, Java, C/C++, React, Node.js, Flask, SQL/PostgreSQL/MongoDB, and Deep Learning/AI. Passionate about backend systems, clean REST APIs, and real-world AI problem solving."
+}

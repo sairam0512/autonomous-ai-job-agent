@@ -1,0 +1,37 @@
+# Environment & secrets (NEVER commit .env!)
+.env
+.env.local
+*.pem
+*.key
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Runtime database, logs, and generated reports
+data/*.db
+data/*.db-journal
+data/*.db-wal
+logs/
+*.log
+reports/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

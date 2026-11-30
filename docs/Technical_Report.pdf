@@ -1,0 +1,199 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources 3 0 R /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 5557 >>
+stream
+0.06 0.09 0.18 rg BT /F2 15.5 Tf 50 748.0 Td (Technical Report: Autonomous AI Job Application Agent) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 722.5 Td (Author: Pasham Bugga Sai Ram Reddy) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 709.3 Td (Education: B.Tech \(CSE\), TKR Engineering College \(2023-2026\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 696.1 Td (GitHub: https://github.com/sairam0512 | Portfolio: https://sairam-portfoilo.vercel.app/) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 682.9 Td (Date: November 2026) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 671.2 m 562 671.2 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 649.7 Td (1. Problem Statement & Motivation) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 639.7 m 562 639.7 l S
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 623.2 Td (Searching for entry-level software engineering and AI roles across multiple job boards is) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 610.0 Td (repetitive, fragmented, and time-intensive. Fresh graduates routinely spend 4-6 hours daily) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 596.8 Td (browsing portals, filtering out senior or off-stack postings, customizing outreach emails,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 583.6 Td (and tracking follow-ups manually.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 565.9 Td (To solve this end-to-end, this project implements a production-grade Autonomous AI Job) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 552.7 Td (Application Agent - a scheduled, SQLite-backed, 9-node multi-agent Python system) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 539.5 Td (orchestrated with LangGraph that:) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 526.3 Td (1. Scrapes job listings from 4+ live portals using public JSON APIs, HTML/RSS parsers, and) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 513.3 Td (headless browser automation.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 500.3 Td (2. Deduplicates listings via SHA-256 URL hashing and applies configurable whitelist,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 487.3 Td (blacklist, and senior-role exclusion filters.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 474.3 Td (3. Evaluates candidate fit in a single batched LLM prompt with semantic similarity and) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 461.3 Td (skills-gap detection.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 448.3 Td (4. Attempts browser-based auto-apply on supported portals or routes unsupported portals to) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 435.3 Td (an automated HR email discovery & personalized cold-email channel.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 422.3 Td (5. Executes a sequential daily HR drip campaign, persists cross-session memory, classifies) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 409.3 Td (IMAP recruiter replies, sends a formatted daily HTML email report, and exposes live) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 396.3 Td (analytics on a Flask dashboard.) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 384.8 m 562 384.8 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 363.3 Td (2. System Architecture & Design Decisions) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 353.3 m 562 353.3 l S
+0.12 0.16 0.26 rg BT /F2 10.2 Tf 50 333.8 Td (2.1 Stateful LangGraph Orchestration \(agent/graph.py\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 319.3 Td (The pipeline is modeled as a typed LangGraph StateGraph sharing a single AgentState) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 306.1 Td (\(TypedDict\) contract across 9 specialized agent nodes:) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 288.4 Td (START -> load_memory -> scrape -> filter -> [conditional] -> score -> apply -> email ->) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 275.2 Td (hr_drip -> save_memory -> report -> END) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 257.5 Td (- Conditional Routing \(route_after_filter\): If total_new == 0 after deduplication and) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 244.5 Td (filtering, the graph skips score -> apply -> email and jumps directly to hr_drip. This) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 231.5 Td (guarantees zero wasted LLM tokens while ensuring daily outreach and reporting still) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 218.5 Td (execute.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 205.5 Td (- Fault Isolation: Every portal scraper inherits from BaseScraper, wrapping execution in a) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 192.5 Td (strict exception boundary so an individual portal outage, HTTP 403, or DOM layout shift) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 179.5 Td (never crashes the pipeline.) Tj ET
+0.12 0.16 0.26 rg BT /F2 10.2 Tf 50 159.0 Td (2.2 Centralized SQLite Persistence \(database/db_manager.py\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 144.5 Td (SQLite was selected for zero-server operational simplicity and ACID transactional safety.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 131.3 Td (All CRUD operations are centralized in DatabaseManager across four required tables) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 118.1 Td (\(applications, hr_contacts, daily_stats, drip_outreach\) plus three supporting tables) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 104.9 Td (\(session_memories, api_cache, inbox_replies\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 91.7 Td (- applications.job_hash \(TEXT UNIQUE NOT NULL, SHA-256[:16] of normalized URL\) enforces) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 78.7 Td (idempotent deduplication across daily runs.) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 50 32 Td (Technical Report - Autonomous AI Job Application Agent | Pasham Bugga Sai Ram Reddy) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 512 32 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources 3 0 R /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 6230 >>
+stream
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 748.0 Td (- hr_contacts caches discovered emails per \(company_domain, hr_email\) to minimize external) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 735.0 Td (API calls.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 722.0 Td (- drip_outreach enforces UNIQUE\(email\) and sequential ordering \(ORDER BY id ASC\) so no) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 709.0 Td (recruiter is ever emailed twice.) Tj ET
+0.12 0.16 0.26 rg BT /F2 10.2 Tf 50 688.5 Td (2.3 Email Discovery Waterfall & Delivery Safety \(tools/email_finder.py, tools/email_sender.py\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 674.0 Td (HR discovery runs a 4-stage waterfall: \(1\) direct email extraction from job descriptions,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 660.8 Td (\(2\) SQLite hr_contacts cache, \(3\) optional Apollo/Snov API lookup, and \(4\) standard pattern) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 647.6 Td (generation \(careers@, hr@, talent@\) validated with email-validator and live DNS MX checks) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 634.4 Td (via dnspython. Outgoing emails attach the candidate resume PDF using MIMEBase multipart) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 621.2 Td (encoding over Gmail SMTP SSL \(port 465\) with App Password authentication, daily quota) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 608.0 Td (enforcement \(MAX_EMAILS_PER_DAY\), randomized 15-30s inter-email delays, and --dry-run safety) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 594.8 Td (by default.) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 583.1 m 562 583.1 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 561.6 Td (3. LLM Prompt Design & Rate-Limit Resilience) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 551.6 m 562 551.6 l S
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 535.1 Td (To stay well within Gemini free-tier rate limits \(15 RPM / 1,500 RPD\), GeminiLLMClient) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 521.9 Td (\(tools/llm_client.py\) implements:) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 508.7 Td (- Single-Prompt Batching: All filtered jobs are compacted \(hash, title, company, location,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 495.7 Td (500-char description\) and scored in one Gemini Flash API call rather than one call per) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 482.7 Td (listing.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 469.7 Td (- Strict Structured JSON Output: Prompts conclude with "Return ONLY valid JSON. No) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 456.7 Td (markdown, no explanation." and responses pass through strip_markdown_fences\(\) before) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 443.7 Td (json.loads\(\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 430.7 Td (- Hybrid Scoring & Skills-Gap Detection: LLM scores are blended with bag-of-words cosine) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 417.7 Td (semantic similarity against user_profile.json, producing a breakdown \(relevance,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 404.7 Td (seniority_penalty, skills_match_ratio, missing_skills\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 391.7 Td (- Rate-Limit Guard & Fallback: A sliding-window throttle caps calls at GEMINI_MAX_RPM =) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 378.7 Td (12, with exponential backoff \(5s -> 10s -> 20s -> 40s\) strictly for HTTP 429 / quota) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 365.7 Td (errors. If the LLM API is unreachable, unbilled, or returns malformed JSON, a) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 352.7 Td (deterministic local heuristic scorer and personalized email template take over seamlessly) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 339.7 Td (so the pipeline never fails.) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 328.2 m 562 328.2 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 306.7 Td (4. Challenges Encountered & How They Were Resolved) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 296.7 m 562 296.7 l S
+0.10 0.12 0.16 rg BT /F2 8.8 Tf 50 280.2 Td (Challenge  |  Root Cause  |  Resolution) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 50 265.3 Td (False 429 retry loop on non-quota errors  |  Initial retry condition checked "rate" in) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 252.9 Td (err_str, which accidentally matched "generateContent" inside 403 endpoint error messages and) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 240.5 Td (triggered 75s backoff delays.  |  Narrowed rate-limit matching strictly to "429",) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 228.1 Td ("resource_exhausted", "rate limit", "rate_limit", and "quota". Non-quota errors now fail) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 215.7 Td (over in <1s.) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 50 200.8 Td (Vertex AI Express vs. AI Studio API Keys  |  Keys prefixed with AQ. require vertexai=True in) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 188.4 Td (google-genai, whereas AIza keys target AI Studio directly; Vertex projects without billing) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 176.0 Td (return 403 BILLING_DISABLED.  |  Added prefix auto-detection in GeminiLLMClient plus) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 163.6 Td (seamless fallback to deterministic heuristic scoring so runs never crash.) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 50 148.7 Td (Playwright browser binary absence on fresh setups  |  Launching Playwright headless Chromium) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 136.3 Td (fails when playwright install chromium has not yet been run.  |  Implemented automatic) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 123.9 Td (fallback inside InternshalaScraper to requests + BeautifulSoup4, which successfully) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 111.5 Td (retrieved 25 live listings immediately.) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 50 96.6 Td (Profile-specific filter tuning  |  Generic blacklist defaults included java, which) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 84.2 Td (conflicted with the candidate's actual skills \(Java, Python, React, Node.js, Flask\).  |) Tj ET
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 71.8 Td (Made whitelist, blacklist, and senior exclusion rules fully configurable via .env and) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 50 32 Td (Technical Report - Autonomous AI Job Application Agent | Pasham Bugga Sai Ram Reddy) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 512 32 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources 3 0 R /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4790 >>
+stream
+0.10 0.12 0.16 rg BT /F1 8.8 Tf 60 748.0 Td (aligned them with user_profile.json.) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 734.6 m 562 734.6 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 713.1 Td (5. Live & Automated Test Run Results) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 703.1 m 562 703.1 l S
+0.12 0.16 0.26 rg BT /F2 10.2 Tf 50 683.6 Td (5.1 Automated Verification \(python -m pytest -v\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 669.1 Td (All 6/6 unit and end-to-end integration tests pass in 8.40s, validating:) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 655.9 Td (- SQLite applications SHA-256 deduplication and drip_outreach non-repeating sequential) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 642.9 Td (batches.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 629.9 Td (- Filter rules \(blacklist rejection, 5+ years & title senior exclusion, whitelist) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 616.9 Td (matching\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 603.9 Td (- Markdown JSON fence stripping, batched scoring, skills-gap flags, cold email generation,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 590.9 Td (and IMAP reply classification \(positive, bounce, auto-reply\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 577.9 Td (- LangGraph conditional routing \(total_new > 0 -> score, total_new == 0 -> hr_drip\).) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 564.9 Td (- All Flask dashboard REST APIs \(/, /api/overview, /api/jobs, /api/emails, /api/trends,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 551.9 Td (/api/report, /api/logs\).) Tj ET
+0.12 0.16 0.26 rg BT /F2 10.2 Tf 50 531.4 Td (5.2 Live Multi-Portal Dry-Run \(python main.py --run-now --dry-run\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 516.9 Td (Executed end-to-end across 4 live job portals with DRY_RUN=true in 15.1 seconds \(0) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 50 503.7 Td (failures\):) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 490.5 Td (- Total Scraped: 90 live listings \(RemoteOK: 25, Remotive: 15, WeWorkRemotely: 25,) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 477.5 Td (Internshala: 25\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 464.5 Td (- Filtered Out: 67 listings \(13 duplicates, 17 blacklisted, 35 senior roles, 2 non-) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 451.5 Td (matching\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 438.5 Td (- Retained & Scored: 23 fresh entry-level / target-stack jobs stored in SQLite) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 425.5 Td (- Top-Ranked Roles Selected \(score >= 6.5\):) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 412.5 Td (1. Full-Stack Developer - Fluence International, Inc. \(remotive\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 399.5 Td (2. AI Product Engineer - 3Y Health \(weworkremotely\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 386.5 Td (3. Software Engineer I - Backend - Abnormal \(weworkremotely\)) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 373.5 Td (- Daily Cap Protection: Enforced MAX_EMAILS_PER_DAY=10 automatically after earlier dry-run) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 360.5 Td (outreach reached the daily limit, and generated reports/latest_report.html with embedded) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 347.5 Td (7-day SVG trend chart.) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 336.0 m 562 336.0 l S
+0.24 0.22 0.72 rg BT /F2 12.0 Tf 50 314.5 Td (6. Future Improvements) Tj ET
+0.6 w 0.80 0.84 0.90 RG 50 304.5 m 562 304.5 l S
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 288.0 Td (1. Dense Vector Semantic Memory: Upgrade TF cosine similarity in tools/memory_store.py to) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 275.0 Td (dense embeddings \(ChromaDB / FAISS\) for richer cross-session recall of recruiter feedback) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 262.0 Td (and interview outcomes.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 249.0 Td (2. AI-Driven ATS Form Filling: Use Playwright accessibility snapshots + Gemini structured) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 236.0 Td (extraction to map arbitrary Greenhouse/Lever/Workday ATS fields automatically from) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 223.0 Td (user_profile.json.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 210.0 Td (3. Resume Tailoring Per Role: Dynamically reorder project bullets and skills summary per) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 197.0 Td (job description before generating the per-application PDF attachment.) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 56 184.0 Td (4. Cloud 24/7 Deployment: Deploy the Flask dashboard and APScheduler worker to Render or) Tj ET
+0.10 0.12 0.16 rg BT /F1 9.4 Tf 64 171.0 Td (Railway alongside the included .github/workflows/daily_agent.yml CI workflow.) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 50 32 Td (Technical Report - Autonomous AI Job Application Agent | Pasham Bugga Sai Ram Reddy) Tj ET
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 512 32 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000283 00000 n 
+0000000387 00000 n 
+0000005996 00000 n 
+0000006100 00000 n 
+0000012382 00000 n 
+0000012486 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+17328
+%%EOF

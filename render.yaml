@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: autonomous-ai-job-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-3.8-flash"
+      - key: GEMINI_MAX_RPM
+        value: "12"
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: REPORT_RECIPIENT_EMAIL
+        sync: false
+      - key: HR_CONTACTS_CSV_PATH
+        value: "data/hr_contacts_india_tech.csv"
+      - key: RESUME_PATH
+        value: "data/Pasham_Bugga_Sai_Ram_Reddy_Resume.pdf"
+      - key: SCHEDULE_TIME
+        value: "09:00"
+      - key: TIMEZONE
+        value: "Asia/Kolkata"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: DRY_RUN
+        value: "true"

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous AI Job Application Agent — Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <div class="brand-title">Job Agent</div>
+          <div class="brand-sub">LangGraph Multi-Agent</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="overview">Overview</button>
+        <button class="nav-btn" data-view="jobs">Jobs Table</button>
+        <button class="nav-btn" data-view="emails">Emails &amp; Drip</button>
+        <button class="nav-btn" data-view="report">Daily HTML Report</button>
+        <button class="nav-btn" data-view="logs">Live Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn btn-outline">Toggle Dark Mode</button>
+        <button id="refreshAllBtn" class="btn btn-outline">Refresh Data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Overview</h1>
+          <p class="subtitle">Real-time pipeline metrics, LLM scores, outreach logs &amp; daily reports</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="runStatusBadge" class="badge badge-idle">Idle</span>
+          <button id="runDemoBtn" class="btn btn-primary">Run Dry-Run Demo</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section id="view-overview" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Scraped (Today / All-Time)</div>
+            <div class="kpi-value" id="kpiScraped">0 / 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Applied (Today / All-Time)</div>
+            <div class="kpi-value accent-green" id="kpiApplied">0 / 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Emailed (Today / All-Time)</div>
+            <div class="kpi-value accent-blue" id="kpiEmailed">0 / 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Success Rate (All-Time)</div>
+            <div class="kpi-value accent-purple" id="kpiSuccessRate">0%</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>7-Day Application &amp; Outreach Trend</h2>
+            </div>
+            <canvas id="trendChart" height="120"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Listings by Portal</h2>
+            </div>
+            <canvas id="portalChart" height="120"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Cross-Session Memory Log</h2>
+          </div>
+          <ul id="memoryList" class="memory-list">
+            <li class="muted">Loading session memories...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- VIEW 2: JOBS TABLE -->
+      <section id="view-jobs" class="view">
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="jobSearch" placeholder="Search role, company, location..." />
+            <select id="jobStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="new">New</option>
+              <option value="applied">Applied</option>
+              <option value="email_sent">Email Sent</option>
+              <option value="manual_required">Manual Required</option>
+              <option value="failed">Failed</option>
+            </select>
+            <select id="jobPortalFilter">
+              <option value="all">All Portals</option>
+              <option value="remoteok">RemoteOK</option>
+              <option value="remotive">Remotive</option>
+              <option value="weworkremotely">WeWorkRemotely</option>
+              <option value="internshala">Internshala</option>
+              <option value="tavily">Tavily</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Company</th>
+                  <th>Portal</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                  <th>Applied Date</th>
+                  <th>Notes / Skills Gap</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: EMAILS & DRIP -->
+      <section id="view-emails" class="view">
+        <div class="card">
+          <div class="card-header"><h2>Job Cold Emails Sent</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>HR Email</th>
+                  <th>Sent Date</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="coldEmailsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Sequential HR Drip Campaign</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Company</th>
+                  <th>Designation</th>
+                  <th>Status</th>
+                  <th>Sent Date</th>
+                </tr>
+              </thead>
+              <tbody id="dripTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>IMAP Recruiter Replies</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sender</th>
+                  <th>Subject</th>
+                  <th>Classification</th>
+                  <th>Received</th>
+                </tr>
+              </thead>
+              <tbody id="repliesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DAILY HTML REPORT -->
+      <section id="view-report" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>Latest Daily HTML Summary Report</h2>
+          </div>
+          <iframe id="reportFrame" class="report-frame" title="Latest Daily HTML Report"></iframe>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LIVE LOGS -->
+      <section id="view-logs" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>Rotating Daily Log Output (logs/job_agent.log)</h2>
+          </div>
+          <pre id="logsContainer" class="logs-box">Loading logs...</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

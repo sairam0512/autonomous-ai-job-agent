@@ -1,0 +1,70 @@
+name: Daily Autonomous AI Job Application Agent
+
+on:
+  schedule:
+    # Runs daily at 09:00 IST (03:30 UTC)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run in dry-run mode (recommended for testing)"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+jobs:
+  run-job-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Restore SQLite database cache
+        uses: actions/cache@v4
+        with:
+          path: data/job_agent.db
+          key: job-agent-db-${{ github.run_id }}
+          restore-keys: |
+            job-agent-db-
+
+      - name: Execute Daily Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_RECIPIENT_EMAIL: ${{ secrets.REPORT_RECIPIENT_EMAIL }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          MEM0_API_KEY: ${{ secrets.MEM0_API_KEY }}
+          APOLLO_API_KEY: ${{ secrets.APOLLO_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'true' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python main.py --run-now --dry-run
+          else
+            python main.py --run-now --live
+          fi
+
+      - name: Upload Daily HTML Report & Logs Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-agent-report-${{ github.run_id }}
+          path: |
+            reports/latest_report.html
+            logs/job_agent.log
+          retention-days: 14
